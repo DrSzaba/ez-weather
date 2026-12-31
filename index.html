@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>EZ Weather</title>
+<meta name="description" content="Free weather for your city, with moving rain, snow, wind and street life." />
+<meta name="theme-color" content="#0d2036" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/ez-weather-app.ico" sizes="any" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<div id="scene" data-phase="day" data-sky="clear">
+  <div class="bg" id="bg-a"></div>
+  <div class="bg" id="bg-b"></div>
+  <canvas id="live"></canvas>
+  <canvas id="ghost"></canvas>
+  <div id="grade"></div>
+  <canvas id="fx-canvas"></canvas>
+  <div id="scrim"></div>
+  <div id="dim"></div>
+  <div id="flash"></div>
+</div>
+
+<div id="ui">
+  <div class="hero">
+    <div class="topbar">
+      <button class="location-btn" id="loc-open-btn" data-label="changeLoc">
+        <span class="location-name" id="loc-name"></span>
+        <span class="location-sub" id="loc-sub"></span>
+      </button>
+      <button class="icon-btn star" id="star-btn" type="button" aria-pressed="false" data-label="savePlace"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.4l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17.2l-5.4 2.9 1.1-6.1L3.2 9.8l6.1-.8z"/></svg></button>
+      <button class="icon-btn" id="settings-btn" data-label="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>
+        </svg>
+      </button>
+    </div>
+
+    <button id="alert-banner" type="button" aria-expanded="false"><strong id="alert-title"></strong><span id="alert-detail"></span></button>
+    <p id="offline-note" role="status" hidden data-t="offline"></p>
+
+    <div class="now">
+      <div class="temp" id="now-temp">--°</div>
+      <div class="cond" id="now-cond"></div>
+      <div class="hilo" id="now-hilo"></div>
+      <div class="meta" id="now-meta"></div>
+      <button id="preview-open" class="pill" type="button" data-t="seeAll"></button>
+    </div>
+    <a id="credit" target="_blank" rel="noopener" hidden></a>
+  </div>
+
+  <div class="details">
+    <section class="card first">
+      <p id="summary"></p>
+      <div id="sky"></div>
+      <div id="hourly" tabindex="0" data-label="hourly"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2 data-t="tenDay"></h2></div>
+      <div id="daily"></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><h2 data-t="next24"></h2><span id="chart-read" aria-live="polite"></span></div>
+      <div id="chart"></div>
+    </section>
+    <div class="tiles" id="tiles"></div>
+    <a class="donate" href="https://cash.app/$Szaba" target="_blank" rel="noopener" title="Donate with Cash App ($Szaba)" aria-label="Donate with Cash App ($Szaba)"><img src="assets/donate-button.png" alt="" width="195" height="65" /></a>
+    <p class="fine" id="updated"></p>
+  </div>
+</div>
+
+<div id="preview" hidden>
+  <button id="preview-close" type="button"><span class="hint" data-t="tapClose"></span></button>
+  <div class="preview-foot">
+    <strong id="preview-title" aria-live="polite"></strong>
+    <div id="strip"></div>
+  </div>
+</div>
+
+<div id="settings-sheet" class="sheet-backdrop">
+  <div class="sheet">
+    <h2 data-t="settings"></h2>
+    <div id="settings-places"></div>
+    <div class="sheet-row">
+      <label class="label" for="lang-select" data-t="language"></label>
+      <select id="lang-select"></select>
+    </div>
+    <div class="sheet-row">
+      <div class="label" data-t="units"></div>
+      <div class="segmented">
+        <button id="unit-f" type="button">°F</button>
+        <button id="unit-c" type="button">°C</button>
+      </div>
+    </div>
+    <div class="sheet-row">
+      <div>
+        <div class="label" data-t="flashes"></div>
+        <div class="hint" data-t="flashesHint"></div>
+      </div>
+      <label class="switch">
+        <input type="checkbox" id="flash-toggle" data-label="flashes" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <button id="settings-close" class="wide-btn" type="button" data-t="done"></button>
+    <a class="donate" href="https://cash.app/$Szaba" target="_blank" rel="noopener" title="Donate with Cash App ($Szaba)" aria-label="Donate with Cash App ($Szaba)"><img src="assets/donate-button.png" alt="" width="195" height="65" /></a>
+    <p class="fine">EZ Weather · <span data-t="free"></span> · <a class="plain" href="privacy.html">Privacy</a></p>
+    <p class="fine sources"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> · <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+  </div>
+</div>
+
+<div id="location-sheet" class="sheet-backdrop">
+  <div class="sheet">
+    <h2 data-t="changeLoc"></h2>
+    <div id="place-picker">
+    <button id="use-location-btn" class="wide-btn" type="button" data-t="useLoc"></button>
+    <input id="search-input" type="text" data-ph="searchCity" data-label="searchCity" autocomplete="off" />
+    <p id="search-note" role="status" hidden></p>
+    <div id="search-results"></div>
+    <h3 data-t="yourCities"></h3>
+    <p id="saved-hint" class="hint" data-t="saveHint"></p>
+    <div id="saved-places"></div>
+    </div>
+    <button id="location-close" class="wide-btn" type="button" data-t="close"></button>
+  </div>
+</div>
+
+<div id="loading">
+  <div class="spinner"></div>
+  <div data-t="finding"></div>
+</div>
+
+<div id="error-state" class="hide">
+  <div id="error-msg"></div>
+  <button id="retry-btn" type="button" data-t="retry"></button>
+  <button id="error-search-btn" type="button" data-t="searchFor"></button>
+</div>
+
+<script src="js/i18n.js"></script>
+<script src="js/conditions.js"></script>
+<script src="js/live.js"></script>
+<script src="js/street.js"></script>
+<script src="js/particles.js"></script>
+<script src="js/countries.js"></script>
+<script src="js/weather.js"></script>
+<script src="js/photos.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
