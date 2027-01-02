@@ -1,4 +1,4 @@
-const CACHE = "ez-weather-v34";
+const CACHE = "ez-weather-v35";
 const SHELL = [
   "./",
   "index.html",
@@ -12,6 +12,7 @@ const SHELL = [
   "js/countries.js", "js/weather.js",
   "js/panels.js",
   "js/app.js",
+  "ez-apps-card.js",
   "manifest.webmanifest", "privacy.html",
   "icons/icon-192.png", "assets/donate-button.png",
   "icons/icon-512.png",
