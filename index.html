@@ -107,6 +107,7 @@
       </label>
     </div>
     <button id="settings-close" class="wide-btn" type="button" data-t="done"></button>
+    <button id="more-apps-btn" class="more-apps-btn" type="button">More free EZ apps</button>
     <a class="donate" href="https://cash.app/$Szaba" target="_blank" rel="noopener" title="Donate with Cash App ($Szaba)" aria-label="Donate with Cash App ($Szaba)"><img src="assets/donate-button.png" alt="" width="195" height="65" /></a>
     <p class="fine">EZ Weather · <span data-t="free"></span> · <a class="plain" href="privacy.html">Privacy</a></p>
     <p class="fine sources"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a> · <a href="https://www.weather.gov/" target="_blank" rel="noopener">National Weather Service</a> · <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a> · <a href="https://commons.wikimedia.org/" target="_blank" rel="noopener">Wikimedia Commons</a></p>
@@ -150,5 +151,33 @@
 <script src="js/photos.js"></script>
 <script src="js/panels.js"></script>
 <script src="js/app.js"></script>
+<script src="ez-apps-card.js" data-current="ez-weather"></script>
+<script>
+(function () {
+  function hideDefaultLaunch() {
+    var holder = document.getElementById("ez-apps-card-launcher");
+    if (!holder || !holder.shadowRoot) return;
+    var launch = holder.shadowRoot.querySelector(".launch");
+    if (!launch) return;
+    launch.hidden = true;
+    launch.style.display = "none";
+    launch.setAttribute("aria-hidden", "true");
+    launch.tabIndex = -1;
+  }
+  function openMoreApps() {
+    var sheet = document.getElementById("settings-sheet");
+    if (sheet) sheet.classList.remove("show");
+    hideDefaultLaunch();
+    if (window.EZMoreApps && typeof window.EZMoreApps.open === "function") window.EZMoreApps.open();
+  }
+  function wire() {
+    hideDefaultLaunch();
+    var btn = document.getElementById("more-apps-btn");
+    if (btn) btn.addEventListener("click", openMoreApps);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", wire);
+  else wire();
+})();
+</script>
 </body>
 </html>
