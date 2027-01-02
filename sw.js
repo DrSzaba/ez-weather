@@ -1,4 +1,4 @@
-const CACHE = "ez-weather-v35";
+const CACHE = "ez-weather-v36";
 const SHELL = [
   "./",
   "index.html",
